@@ -26,8 +26,8 @@ Sağ üstteki **⋯** menüsünden:
 
 ### Hazır paketi indirerek (önerilen)
 
-1. [Releases](../../releases/latest) sayfasından en son `MacMonitor-x.y.zip` dosyasını indirin.
-2. Zip'i açın ve `MacMonitor.app` paketini **Uygulamalar** (`/Applications`) klasörüne sürükleyin.
+1. [Releases](../../releases/latest) sayfasından en son `MacMonitor-x.y.dmg` dosyasını indirin.
+2. DMG'yi açın ve açılan pencerede **MacMonitor** simgesini yanındaki **Applications** klasörüne sürükleyin.
 3. Uygulamayı açın. macOS ilk açılışta "doğrulanamadı" uyarısı verip uygulamayı engeller.
 4. **Sistem Ayarları › Gizlilik ve Güvenlik** sayfasının en altına inin ve MacMonitor için **Yine de Aç**'a tıklayın, ardından onaylayın.
 
@@ -72,7 +72,7 @@ Uygulama hiçbir veriyi bir yere göndermez, internete bağlanmaz ve analiz veri
 swift build          # derle
 ./Scripts/test.sh    # testleri çalıştır
 ./Scripts/build-app.sh  # .app paketini oluştur
-./Scripts/release.sh    # GitHub sürümü için dist/ altına zip oluştur
+./Scripts/release.sh    # GitHub sürümü için dist/ altına DMG oluştur
 ```
 
 ## Lisans
