@@ -2,59 +2,31 @@ import Foundation
 import IOKit
 
 final class TemperatureReader {
-    private static let baseM3Models: Set<String> = [
-        "Mac15,3", "Mac15,4", "Mac15,5", "Mac15,12", "Mac15,13"
-    ]
-
-    // Base M3 CPU sensor keys, taken from iSMC:
-    // https://github.com/dkorunic/iSMC/blob/master/src/temp.txt
-    private static let cpuKeys = [
-        "Tp01", "Tp05", "Tp09", "Tp0D", "Tp0H", "Tp0L", "Tp0P", "Tp0T",
-        "Tp0X", "Tp0b", "Tp0f", "Tp0j", "Tp0n", "Tp0r", "Tp0v", "Tp0z",
-        "Te05", "Te0L"
-    ].map(fourCharacterCode)
-
     private static let floatType = fourCharacterCode("flt ")
     private static let floatSize = UInt32(MemoryLayout<Float>.size)
 
-    private let supportsCPUProbes: Bool
+    private var cpuKeys: [UInt32]
     private var connection: io_connect_t = IO_OBJECT_NULL
     private var floatKeys: [UInt32] = []
     private lazy var dieSensors = DieTemperatureSensors()
 
-    init() {
-        supportsCPUProbes = Self.hasBaseM3()
+    init(chip: String = CPUSensorKeys.currentChip) {
+        cpuKeys = CPUSensorKeys.forChip(chip).map(Self.fourCharacterCode)
     }
 
     deinit {
         disconnect()
     }
 
+    // Core sensors when we know the chip, the general die sensors otherwise.
     func readCelsius() -> Double? {
-        if supportsCPUProbes, connectIfNeeded() {
+        if !cpuKeys.isEmpty, connectIfNeeded() {
             if let hottest = floatKeys.compactMap(readProbe).max() {
                 return hottest
             }
             disconnect()
         }
         return dieSensors?.hottestCelsius()
-    }
-
-    private static func hasBaseM3() -> Bool {
-        let service = IOServiceGetMatchingService(
-            kIOMainPortDefault,
-            IOServiceMatching("IOPlatformExpertDevice")
-        )
-        guard service != IO_OBJECT_NULL else { return false }
-        defer { IOObjectRelease(service) }
-
-        guard let property = IORegistryEntryCreateCFProperty(
-            service, "model" as CFString, kCFAllocatorDefault, 0
-        )?.takeRetainedValue() as? Data else {
-            return false
-        }
-        let model = String(decoding: property.prefix(while: { $0 != 0 }), as: UTF8.self)
-        return baseM3Models.contains(model)
     }
 
     private func connectIfNeeded() -> Bool {
@@ -69,10 +41,16 @@ final class TemperatureReader {
             return false
         }
         connection = client
-        floatKeys = Self.cpuKeys.filter { key in
+        floatKeys = cpuKeys.filter { key in
             guard let info = call(.readKeyInfo, key: key) else { return false }
             return info.word(at: SMCMessage.dataSize) == Self.floatSize
                 && info.word(at: SMCMessage.dataType) == Self.floatType
+        }
+        if floatKeys.isEmpty {
+            // None of the expected keys exist, so stop trying the SMC.
+            cpuKeys = []
+            disconnect()
+            return false
         }
         return true
     }

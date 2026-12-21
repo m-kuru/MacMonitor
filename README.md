@@ -57,10 +57,14 @@ Script, proje klasöründe `MacMonitor.app` paketini oluşturur. Paketi `/Applic
 
 ## Sıcaklık ölçümü hakkında
 
-- **M3 (temel model) Mac'lerde** (Mac15,3 / 15,4 / 15,5 / 15,12 / 15,13) performans ve verimlilik çekirdeklerindeki SMC sensörleri okunur.
-- **Diğer tüm Apple silicon Mac'lerde** SoC'nin `PMU tdie` kalıp sensörleri okunur. Bu sensörler her M çip neslinde vardır, ancak çekirdek sensörlerinden birkaç derece düşük ölçebilir.
+Menü çubuğunda ve panelde CPU çekirdek sensörlerinin en yükseği gösterilir. Sensör anahtarları her çip neslinde farklı olduğu için uygulama çipi tanır ve ona ait listeyi okur:
 
-Bu değerleri okumak için macOS'in belgelenmemiş IOKit arayüzleri kullanılır. İleride bir macOS sürümünde bu arayüzler değişirse uygulama çalışmaya devam eder, yalnızca sıcaklık "Veri yok" olarak görünür.
+- **M1, M2, M4, M5** (Pro/Max/Ultra dahil) ve **M3 Pro/Max/Ultra:** [Stats](https://github.com/exelban/stats) projesindeki listeler
+- **M3 (temel model):** [iSMC](https://github.com/dkorunic/iSMC) projesindeki liste
+
+Çip tanınmazsa ya da beklenen sensörler bulunamazsa uygulama, her Apple silicon çipte bulunan `PMU tdie` sensörlerini okur. Bu sensörler çekirdek sıcaklığından birkaç derece düşük ölçebilir.
+
+Bu değerler macOS'in belgelenmemiş arayüzleriyle okunur. İleride bir macOS sürümünde bu arayüzler değişirse uygulama çalışmaya devam eder, yalnızca sıcaklık "Veri yok" olarak görünür.
 
 ## Gizlilik
 
