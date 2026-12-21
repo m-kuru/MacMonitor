@@ -4,7 +4,7 @@ import SwiftUI
 @MainActor
 final class StatusPanel: NSObject, NSPopoverDelegate {
     private static let language = Locale(identifier: "tr_TR")
-    private static let appName = "Sistem Monitörü"
+    private static let appName = "MacMonitor"
     private static let pulseSymbol = "waveform.path.ecg"
     private static let iconSize = NSImage.SymbolConfiguration(pointSize: 15, weight: .semibold)
 

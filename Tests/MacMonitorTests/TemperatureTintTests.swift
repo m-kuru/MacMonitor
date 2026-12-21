@@ -1,6 +1,6 @@
 import AppKit
 import Testing
-@testable import SystemMonitor
+@testable import MacMonitor
 
 @Test func pulseGoesFromGreenThroughYellowAndOrangeToRed() throws {
     for (celsius, expectedHue) in [(45.0, 140.0), (60, 52), (80, 28), (90, 2)] {

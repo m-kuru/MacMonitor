@@ -1,4 +1,4 @@
-# Sistem Monitörü
+# MacMonitor
 
 Apple silicon (M serisi) Mac'ler için menü çubuğunda çalışan, Liquid Glass tasarımlı küçük bir sistem monitörü.
 
@@ -26,15 +26,15 @@ Sağ üstteki **⋯** menüsünden:
 
 ### Hazır paketi indirerek (önerilen)
 
-1. [Releases](../../releases/latest) sayfasından en son `SistemMonitoru-x.y.zip` dosyasını indirin.
-2. Zip'i açın ve `Sistem Monitörü.app` paketini **Uygulamalar** (`/Applications`) klasörüne sürükleyin.
+1. [Releases](../../releases/latest) sayfasından en son `MacMonitor-x.y.zip` dosyasını indirin.
+2. Zip'i açın ve `MacMonitor.app` paketini **Uygulamalar** (`/Applications`) klasörüne sürükleyin.
 3. Uygulamayı açın. macOS ilk açılışta "doğrulanamadı" uyarısı verip uygulamayı engeller.
-4. **Sistem Ayarları › Gizlilik ve Güvenlik** sayfasının en altına inin ve Sistem Monitörü için **Yine de Aç**'a tıklayın, ardından onaylayın.
+4. **Sistem Ayarları › Gizlilik ve Güvenlik** sayfasının en altına inin ve MacMonitor için **Yine de Aç**'a tıklayın, ardından onaylayın.
 
 Bu uyarı yalnızca ilk açılışta çıkar. Sebebi, uygulamanın ücretli bir Apple Developer sertifikası yerine yerel (ad-hoc) imzayla imzalanmış olması. Terminal kullanıyorsanız 3. ve 4. adımlar yerine şu komutu çalıştırabilirsiniz:
 
 ```bash
-xattr -dr com.apple.quarantine "/Applications/Sistem Monitörü.app"
+xattr -dr com.apple.quarantine "/Applications/MacMonitor.app"
 ```
 
 Uygulama Dock'ta görünmez, yalnızca menü çubuğunda çalışır.
@@ -45,11 +45,11 @@ Xcode ya da Xcode Command Line Tools (`xcode-select --install`) gerekir.
 
 ```bash
 git clone <depo-adresi>
-cd SystemMonitor
+cd MacMonitor
 ./Scripts/build-app.sh
 ```
 
-Script, proje klasöründe `Sistem Monitörü.app` paketini oluşturur. Paketi `/Applications` klasörüne taşıyıp açın. Kendi derlediğiniz kopyada güvenlik uyarısı çıkmaz.
+Script, proje klasöründe `MacMonitor.app` paketini oluşturur. Paketi `/Applications` klasörüne taşıyıp açın. Kendi derlediğiniz kopyada güvenlik uyarısı çıkmaz.
 
 ### Girişte açılma
 

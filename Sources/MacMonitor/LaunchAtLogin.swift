@@ -29,7 +29,7 @@ final class LaunchAtLogin: ObservableObject {
                 try SMAppService.mainApp.unregister()
             }
         } catch {
-            Logger(subsystem: Bundle.main.bundleIdentifier ?? "SystemMonitor", category: "login-item")
+            Logger(subsystem: Bundle.main.bundleIdentifier ?? "MacMonitor", category: "login-item")
                 .error("Could not change the login item. \(error.localizedDescription, privacy: .public)")
         }
         refresh()

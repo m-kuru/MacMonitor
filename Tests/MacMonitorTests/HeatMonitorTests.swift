@@ -1,5 +1,5 @@
 import Testing
-@testable import SystemMonitor
+@testable import MacMonitor
 
 @Test func heatLevelsFollowTheCurrentReadingAndAlertOnEscalation() {
     var monitor = HeatMonitor()

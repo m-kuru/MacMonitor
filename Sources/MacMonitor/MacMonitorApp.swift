@@ -37,7 +37,7 @@ private final class AppDelegate: NSObject, NSApplicationDelegate {
 }
 
 @main
-enum SystemMonitorApp {
+enum MacMonitorApp {
     @MainActor
     static func main() {
         let app = NSApplication.shared

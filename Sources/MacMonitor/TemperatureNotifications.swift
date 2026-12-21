@@ -102,7 +102,7 @@ final class TemperatureNotifications: NSObject, UNUserNotificationCenterDelegate
               error.domain != UNErrorDomain || error.code != UNError.Code.notificationsNotAllowed.rawValue else {
             return
         }
-        Logger(subsystem: Bundle.main.bundleIdentifier ?? "SystemMonitor", category: "notifications")
+        Logger(subsystem: Bundle.main.bundleIdentifier ?? "MacMonitor", category: "notifications")
             .error("Could not \(operation, privacy: .public). \(error.domain, privacy: .public) (\(error.code))")
     }
 

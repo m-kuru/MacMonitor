@@ -193,7 +193,7 @@ struct Dashboard: View {
                 .accessibilityHidden(true)
 
             HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text("Sistem Monitörü")
+                Text("MacMonitor")
                     .font(.system(size: 14, weight: .semibold))
                     .accessibilityAddTraits(.isHeader)
                     .fixedSize()
@@ -447,7 +447,7 @@ struct Dashboard: View {
             .controlSize(.small)
             .noFocusEffect()
             .keyboardShortcut("q", modifiers: .command)
-            .help("Sistem Monitörü’nden çık")
+            .help("MacMonitor’dan çık")
         }
         .padding(.horizontal, 4)
     }

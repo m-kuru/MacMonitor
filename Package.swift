@@ -2,10 +2,10 @@
 import PackageDescription
 
 let package = Package(
-    name: "SystemMonitor",
+    name: "MacMonitor",
     platforms: [.macOS(.v13)],
     targets: [
-        .executableTarget(name: "SystemMonitor"),
-        .testTarget(name: "SystemMonitorTests", dependencies: ["SystemMonitor"])
+        .executableTarget(name: "MacMonitor"),
+        .testTarget(name: "MacMonitorTests", dependencies: ["MacMonitor"])
     ]
 )
